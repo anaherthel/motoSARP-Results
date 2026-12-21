@@ -35,8 +35,8 @@ import pandas as pd
 ex = pd.read_csv("Moto-SARP complete results - Exact Methods (Detour).csv")
 ```
 
-All monetary values are in **USD**, all times in **seconds**, and columns named `%` are fractions
-of the corresponding total (except in the *Exact Methods* files, where gaps are in percent).
+All monetary values are in **USD**, all times in **seconds**, all distances in **km**, and gaps in
+percent.
 
 ## Files
 
@@ -109,16 +109,20 @@ the BCP optimum where it was proven, otherwise the best of the 10 HILS-Moto runs
 ### `Moto-SARP complete results - Managerial Insights (Detour).csv`
 ### `Moto-SARP complete results - Managerial Insights (No Detour).csv`
 
-Per-instance breakdown behind the operational and economic analysis, distinguishing passenger-only,
-parcel-only and `Mixed` service (a passenger and a parcel carried simultaneously).
+The joint system's solutions behind the managerial analysis, with passenger detours allowed and
+forbidden. Solutions are the BCP optimum where it was proven, otherwise the best of the 10
+HILS-Moto runs. `Mixed` requests carry a passenger and a parcel at the same time.
 
 | Column | Meaning |
 |---|---|
-| `% Served Passengers` / `% Served Parcels` / `% Served Mixed` | Share of available requests served, by type |
-| `Revenue Passengers/Parcels/Mixed (USD)` | Gross revenue by type |
-| `Costs (USD)` | Routing costs |
-| `% Travel Distance of Passengers/Parcels/Mixed` | Share of distance travelled serving that type |
-| `% Deadheading` | Share of distance travelled empty |
+| `Solution Value (USD)` | Profit |
+| `Revenue (USD)` | Revenue |
+| `Costs (USD)` | Travel cost |
+| `Served Passengers` / `Served Mixed` / `Served Parcels` | Requests served, by type |
+| `Passenger Requests` / `Mixed Requests` / `Parcel Requests` | Requests in the instance, by type |
+| `Distance (km)` | Distance driven |
+| `Empty Distance (km)` | Distance driven with an empty vehicle (deadheading) |
+| `Active Riders` | Riders that serve at least one request |
 
 ## Related
 

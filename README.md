@@ -27,10 +27,10 @@ studied in the paper: passenger trips may or may not be detoured to accommodate 
 
 ## Reading the files — important
 
-**Five of the seven files have a two-row header.** Row 1 carries a group label that spans several
-columns (`B&C`, `F1`, `F2`, `Passenger Only`, `After Parameter Tuning`, …) and row 2 carries the
-actual column names, so data begins on **row 3**. The two *Managerial Insights* files have a single
-header row and data begins on row 2.
+**Three of the seven files have a two-row header** (the two *HILS* files and *Dedicated Services*).
+Row 1 carries a group label that spans several columns (`Passenger Only`, `After Parameter Tuning`,
+…) and row 2 carries the actual column names, so data begins on **row 3**. The two *Exact Methods*
+and the two *Managerial Insights* files have a single header row and data begins on row 2.
 
 Blank spacer columns separate the groups. With pandas:
 
@@ -38,37 +38,35 @@ Blank spacer columns separate the groups. With pandas:
 import pandas as pd
 
 # two-row header files
-df = pd.read_csv("Moto-SARP complete results - Exact Methods (Detour).csv",
+df = pd.read_csv("Moto-SARP complete results - HILS-Moto (Detour).csv",
                  header=[0, 1]).dropna(axis=1, how="all")
 
 # single-row header files
-mi = pd.read_csv("Moto-SARP complete results - Managerial Insights (Detour).csv")
+ex = pd.read_csv("Moto-SARP complete results - Exact Methods (Detour).csv")
 ```
 
 All monetary values are in **USD**, all times in **seconds**, and columns named `%` are fractions
-of the corresponding total.
+of the corresponding total (except in the *Exact Methods* files, where gaps are in percent).
 
 ## Files
 
 ### `Moto-SARP complete results - Exact Methods (Detour).csv`
 ### `Moto-SARP complete results - Exact Methods (No Detour).csv`
 
-Performance of the three exact approaches, grouped side by side: the branch-and-cut algorithm
-(`B&C`) and the two compact mixed-integer formulations (`F1`, `F2`).
+Per-instance results of the three exact approaches: the compact formulation (`F1`), the
+branch-and-cut (`B&C`) and the branch-cut-and-price (`BCP`). Each column name starts with the method.
+`Family` and `Size` give the instance family and number of requests.
 
 | Column | Meaning |
 |---|---|
-| `Root Gap (%)` | Optimality gap at the root node |
-| `Root Time (s)` | Time spent solving the root node |
-| `Total Gap (%)` | Final optimality gap at termination |
-| `Status` | `Optimal` or `Not Optimal` (empty = no result recorded) |
-| `Solution Value (USD)` | Best primal solution found |
-| `Dual Bound (USD)` | Best dual bound at termination |
+| `Cutoff` | Profit cutoff given to the method (from the best HILS-Moto value) |
+| `Root Gap (%)` | Gap of the root bound to the proven optimum; empty when there is no proven optimum or the root was not completed |
+| `Root Time (s)` | Time to complete the root node (empty as above) |
+| `Total Gap (%)` | Gap of the final dual bound to the best known value (`F1` and `B&C` only) |
+| `Status` | `Optimal` or `Not optimal` |
 | `CPU Time (s)` | Total solve time |
-| `Tree Size`, `Cuts` | Branch-and-bound nodes explored and cuts added (`B&C` only) |
-
-Note that the column order within `F1` and `F2` differs slightly from `B&C` (`CPU Time` precedes
-`Dual Bound`), and that `F2` has no recorded result for a subset of the larger instances.
+| `Tree Size` | Branch-and-bound nodes; empty when the run did not report it |
+| `Cuts` | Cuts added (`B&C`: user cuts; `BCP`: cuts added to the master) |
 
 ### `Moto-SARP complete results - HILS-Moto (Detour).csv`
 ### `Moto-SARP complete results - HILS No Detour.csv`

@@ -65,7 +65,7 @@ branch-and-cut (`B&C`) and the branch-cut-and-price (`BCP`). Each column name st
 | `Total Gap (%)` | Gap of the final dual bound to the best known value (`F1` and `B&C` only) |
 | `Status` | `Optimal` or `Not optimal` |
 | `CPU Time (s)` | Total solve time |
-| `Tree Size` | Branch-and-bound nodes; empty when the run did not report it |
+| `Tree Size` | Branch-and-bound nodes (`BCP`: 1 for runs that end in the root node); empty when the run did not report it |
 | `Cuts` | Cuts added (`B&C`: user cuts; `BCP`: cuts added to the master) |
 
 ### `Moto-SARP complete results - HILS-Moto (Detour).csv`

@@ -10,7 +10,7 @@ Herthel, A. B., Albuquerque, L., Albuquerque, L. H., Dantas, G., Subramanian, A.
 
 ## Instances
 
-Every file reports the same **510 instances**, identified by the `Instance` column:
+Every file except the *Detour Check - Stress Test* reports the same **510 instances**, identified by the `Instance` column:
 
 | Family | Count | Name pattern | Description |
 |---|---|---|---|
@@ -27,18 +27,17 @@ studied in the paper: passenger trips may or may not be detoured to accommodate 
 
 ## Reading the files — important
 
-**Three of the seven files have a two-row header** (the two *HILS* files and *Dedicated Services*).
-Row 1 carries a group label that spans several columns (`Passenger Only`, `After Parameter Tuning`,
-…) and row 2 carries the actual column names, so data begins on **row 3**. The two *Exact Methods*
-and the two *Managerial Insights* files have a single header row and data begins on row 2.
+**Only *Dedicated Services* has a two-row header.** Row 1 carries a group label that spans several
+columns (`Passenger Only`, `Parcel Only`) and row 2 carries the actual column names, so data begins
+on **row 3**. All other files have a single header row and data begins on row 2.
 
 Blank spacer columns separate the groups. With pandas:
 
 ```python
 import pandas as pd
 
-# two-row header files
-df = pd.read_csv("Moto-SARP complete results - HILS-Moto (Detour).csv",
+# two-row header file
+df = pd.read_csv("Moto-SARP complete results - Dedicated Services.csv",
                  header=[0, 1]).dropna(axis=1, how="all")
 
 # single-row header files
@@ -71,15 +70,31 @@ branch-and-cut (`B&C`) and the branch-cut-and-price (`BCP`). Each column name st
 ### `Moto-SARP complete results - HILS-Moto (Detour).csv`
 ### `Moto-SARP complete results - HILS No Detour.csv`
 
-Results for the ILS-based matheuristic HILS-Moto, reported both `After Parameter Tuning` and
-`Before Parameter Tuning` so the effect of the tuning procedure is reproducible.
+Results of the ILS-based matheuristic HILS-Moto: one row per run, 10 runs per instance.
 
 | Column | Meaning |
 |---|---|
-| `Solution Value Avg (USD)` | Mean objective across runs |
-| `Solution Value Best (USD)` | Best objective across runs |
-| `#Best (%)` | Share of runs reaching the best-known solution |
-| `CPU Time (s)` | Mean running time per run |
+| `Run` | Run number (1–10) |
+| `Solution Value (USD)` | Profit of the run's solution |
+| `CPU Time (s)` | Running time of the run |
+
+### `Moto-SARP complete results - Detour Check - HILS.csv`
+
+HILS-Moto with the linear passenger detour feasibility check and with the subsequence-concatenation
+check, on the 510 instances with passenger detours allowed. One row per run, 10 runs per instance
+with each check; the two checks ran with different seeds, so rows are matched only by run number.
+
+| Column | Meaning |
+|---|---|
+| `Run` | Run number (1–10) |
+| `Linear Solution Value (USD)`, `Linear CPU Time (s)` | Profit and running time with the linear check |
+| `Concat. Solution Value (USD)`, `Concat. CPU Time (s)` | Profit and running time with the concatenation check |
+
+### `Moto-SARP complete results - Detour Check - Stress Test.csv`
+
+The isolated experiment on the detour feasibility check: 270 single-vehicle instances without breaks,
+built like the `RD` family (sizes 10 to 200), solved with intra-route neighborhoods only. Same
+columns as above, without `Family`; times have 4 decimals, as most runs take milliseconds.
 
 ### `Moto-SARP complete results - Dedicated Services.csv`
 

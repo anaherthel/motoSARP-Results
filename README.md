@@ -27,20 +27,11 @@ studied in the paper: passenger trips may or may not be detoured to accommodate 
 
 ## Reading the files — important
 
-**Only *Dedicated Services* has a two-row header.** Row 1 carries a group label that spans several
-columns (`Passenger Only`, `Parcel Only`) and row 2 carries the actual column names, so data begins
-on **row 3**. All other files have a single header row and data begins on row 2.
-
-Blank spacer columns separate the groups. With pandas:
+Every file has a single header row, and data begins on row 2. With pandas:
 
 ```python
 import pandas as pd
 
-# two-row header file
-df = pd.read_csv("Moto-SARP complete results - Dedicated Services.csv",
-                 header=[0, 1]).dropna(axis=1, how="all")
-
-# single-row header files
 ex = pd.read_csv("Moto-SARP complete results - Exact Methods (Detour).csv")
 ```
 
@@ -98,17 +89,22 @@ columns as above, without `Family`; times have 4 decimals, as most runs take mil
 
 ### `Moto-SARP complete results - Dedicated Services.csv`
 
-The dedicated-service baselines the joint system is compared against, in two groups: `Passenger
-Only` and `Parcel Only`. Each group repeats its own `Instance` column.
+The dedicated services the joint system is compared against: a parcel-only service (`PO`) for the
+parcel requests and a passenger-only service (`CO`) for the passenger and mixed requests, the latter
+served as passengers. Each service keeps the instance's vehicles, working days, breaks, time windows
+and fares, and allows no passenger detours. Each column name starts with the service. Solutions are
+the BCP optimum where it was proven, otherwise the best of the 10 HILS-Moto runs.
 
 | Column | Meaning |
 |---|---|
-| `% Served Passengers` / `% Served Parcels` | Share of available requests served |
-| `Solution Value (USD)` | Objective value (net revenue) |
-| `Revenue Passengers (USD)` / `Revenue Parcels (USD)` | Gross revenue by request type |
-| `Costs (USD)` | Routing costs |
-| `% Travel Distance of ...` | Share of distance travelled serving that request type |
-| `% Deadheading` | Share of distance travelled empty |
+| `Solution Value (USD)` | Profit |
+| `Revenue (USD)` | Revenue |
+| `Costs (USD)` | Travel cost |
+| `Served Requests` | Requests served |
+| `Requests` | Requests available to the service |
+| `Distance (km)` | Distance driven |
+| `Empty Distance (km)` | Distance driven with an empty vehicle (deadheading) |
+| `Active Riders` | Riders that serve at least one request |
 
 ### `Moto-SARP complete results - Managerial Insights (Detour).csv`
 ### `Moto-SARP complete results - Managerial Insights (No Detour).csv`
